@@ -8,7 +8,7 @@ responds to the Walmart sponsor's feedback:
 |---|---|
 | Compare the current model with S-/T-learners and other causal models | `scripts/01_backtest.py`: 10 models behind one interface, plus 4 baselines |
 | Explain why the learned policy underperforms random free shipping; prioritize incremental policy value over RMSE/MAE | Models are ranked only by doubly robust (DR) policy value; see *Why the earlier models lost* below |
-| Evaluate across multiple held-out campaigns and assess generalizability to July | Rolling backtest on CP04–CP07, a cold-start subgroup, an out-of-time replication, and July vs. history mix |
+| Evaluate across multiple held-out campaigns and assess generalizability to July | Rolling backtest on CP04–CP07; a clean train/validation/test selection with CP07 untouched (`scripts/05_clean_selection.py`); July generalizability checks (`scripts/04_july_generalizability.py`) |
 | Make the pipeline model-agnostic | `uplift/models/base.py`: every model implements `fit(X, t, y)` and `predict_effects(X)`; allocation and evaluation call nothing else |
 
 ## Recommendation
@@ -29,11 +29,41 @@ All six constraints are met:
 - Every customer gets exactly one valid action.
 - All features use information available by `policy_as_of_ts`.
 
-**Expected incremental NCM:**
-- Model projection: **≈ $10,900**.
-- Historical backtest: **$6.34 per customer**, 95% CI $1.70–$10.80. Over 2,776 customers that is about $17.6K, with a range of $4.7K–$30K.
+**Expected incremental NCM:** model projection **≈ $10,900** for July, with expected promotion spend of about $150.
 
-## How it compares (rolling backtest, CP04–CP07 held out one at a time)
+**What the evidence supports (see *Clean evaluation* below):**
+- **Established:** sending FREE_SHIP and no discounts beats sending nothing and beats every discounting policy.
+- **Best estimate, not yet proven:** targeting non-members in Zones 1–2 beats choosing the 60% at random.
+  The July holdout and a targeting test in July should settle it.
+
+## Clean evaluation (train / validation / test, CP07 untouched)
+
+`scripts/05_clean_selection.py` treats the segment design itself as something to tune. There are 110
+candidates: no segmentation; every single variable and every pair from 10 pre-decision variables; each
+with FREE_SHIP-only or all actions allowed. Selection uses only campaigns before CP07:
+
+- **Standard:** train on CP01–05 and select on CP06.
+- **Middle:** forward validation on CP04, CP05 and CP06 (each trained on the campaigns before it); select on the average.
+
+Both procedures pick **`is_member × zone_group`, FREE_SHIP-only** as candidate #1 of 110. Four of the
+top five candidates contain `is_member`, and all of the top five are FREE_SHIP-only
+(`outputs/clean_selection_validation.csv`). The selected design is then refit on CP01–06 and scored
+once on CP07:
+
+| CP07 test (scored once) | Incremental NCM / customer | 95% CI | vs random 60% FREE_SHIP |
+|---|---|---|---|
+| Selected design (member × zone, FREE_SHIP-only) | **$7.76** | 0.99 – 15.41 | −$0.27 (−6.47, +5.22); P(better) = 0.48 |
+| Random 60% FREE_SHIP | $8.03 | 1.88 – 15.00 | — |
+
+So the selected policy clearly beats sending nothing. Against random FREE_SHIP, one campaign
+(about 1,060 randomized rows, CI half-width about ±$6) cannot resolve an expected gap of $0–2 per
+customer. Resolving it would take roughly 9× the randomized data.
+
+## Model comparison (rolling backtest, CP04–CP07 held out one at a time)
+
+**Caveat for the first row:** the segment model's design (variables, FREE_SHIP-only) was first chosen
+after viewing all exploration data, so its backtest numbers below are optimistic. Treat the
+*Clean evaluation* above as its honest score. The other rows use fixed settings and are unaffected.
 
 Each policy is fit on all earlier campaigns, allocated under the official constraints, and scored on the
 held-out campaign's randomized rows with a DR estimator. Values are incremental NCM per customer
@@ -58,13 +88,10 @@ scored at its exact expected value, so it is not one lucky draw.
 | Propensity PCT_10 (required baseline) | 3.16 | −10.75 | −6.44 | 5.04 | −2.14 | −6.58 – 2.06 | +8.48 (3.13, 13.93) | 1.00 |
 
 How to read this:
-- The recommended policy has the highest pooled value. It is the only personalized policy whose
-  95% CI excludes zero and which is positive in all four held-out campaigns.
-- It beats the team's T-learner and the three required baselines with 95% confidence. It beats the
-  team's two-part model with 96% probability (the CI just touches zero) and random FREE_SHIP with
-  90% probability.
-- Cold-start check: on test rows with no prior campaign email (the situation of every July customer),
-  the recommended policy is again best at $7.30/customer (`outputs/backtest_cold_start.csv`).
+- None of the ten causal-ML models, including both earlier team models, beats random 60% FREE_SHIP.
+  The earlier team models differ from each other by +$1.92 per customer (two-part minus T-learner,
+  95% CI −$2.35 to +$6.30): not significant.
+- All three required baselines lose to random FREE_SHIP, and the two discounting baselines lose money.
 - Robustness: every variant of the segment model scores $6.0–$6.8 pooled, above random FREE_SHIP
   ($4.34). The variants are shrinkage k = 0, 100, 200 or 500; four zones instead of two; member only;
   zone only (`outputs/segment_sensitivity.csv`).
@@ -89,6 +116,32 @@ Each earlier model ranks its own policy first, as any optimizer does under its o
 is exactly why the held-out backtest above, not these projections, is the evidence used to choose a
 model.
 
+## Generalizability to July customers
+
+`scripts/04_july_generalizability.py`. Every July customer has no campaign history (no prior email or
+offer) and no order in the last 90 days.
+
+1. **The population shift is large, but not on the variables the policy uses.** An adversarial
+   classifier separates history from July with AUC 0.89 on all 43 features. That is mostly
+   structural: July customers have no email history and no recent orders. Without those features the
+   AUC is still 0.73, driven by days since last order, tenure and days since last session. On
+   `is_member` and `zone_group` alone the AUC is **0.50**, so the two populations look identical on
+   the policy's inputs (`outputs/july_adversarial_validation.csv`).
+2. **On July-like historical rows** (no prior email and no 90-day order; 760 test rows in CP04–07), the
+   recommended policy is again the best: $7.37 per customer against $4.77 for random FREE_SHIP
+   (P(better) = 0.80, not significant). The team two-part (−$1.10) and T-learner (−$4.04) are
+   negative there (`outputs/july_like_backtest.csv`).
+3. **Caution, because the target-segment effect is weaker on July-like rows overall.** Pooled, the
+   non-member Z12 FREE_SHIP effect is +$1.9 on July-like rows versus +$13.1 on other rows. Most of the
+   gap comes from timing: July-like rows are concentrated in CP01–03, when FREE_SHIP did not pay for
+   anyone. Within CP04–07 the effect is similar: +$9.5 (July-like) versus +$11.2 (other)
+   (`outputs/july_like_by_period.csv`).
+4. **FREE_SHIP's effect grew over time.** Its overall effect per customer was −$3.6 in CP01, −$3.3 in
+   CP02, +$2.2 in CP03, +$8.7 in CP04, +$0.2 in CP05, +$7.6 in CP06 and +$12.6 in CP07
+   (`outputs/free_ship_effect_by_campaign.csv`). This favors FREE_SHIP for a July send, but the
+   reason (season, campaign theme, drift) is unknown. July is two months beyond the data, and
+   `policy_as_of_ts` precedes the send by one week.
+
 ## Why the earlier models lost to random free shipping
 
 1. **Weak, concentrated signal.** The only effect that is both large and stable is *FREE_SHIP
@@ -97,12 +150,13 @@ model.
    mostly-zero features, a shallow tree model cannot isolate it.
 2. **Models were tuned for RMSE, not for decisions.** RMSE rewards predicting who places a $1,000
    order. That says nothing about who responds to an offer. The tuned two-part model often predicted
-   no positive effect at all, so it offered almost no one in CP04–CP06 (it offered 34% on average,
-   against a 60% cap).
+   no positive effect at all: across the backtest it offered 34% of customers on average (cap 60%),
+   and in CP06 it offered no one.
 3. **A single test campaign is too noisy.** One campaign has about 1,060 randomized rows. In this
    data, the same policy evaluated on a different random 60% of a campaign moved by about $7 per
-   customer, larger than most gaps between models. CP07 happened to favor the earlier models: all
-   of them score $10–12 there and much less elsewhere.
+   customer, larger than most gaps between models. CP07 alone favors the ML models: they score
+   $9.5–$11.6 there, but far less in the other three campaigns. Judged on CP07 alone, the wrong model
+   would have been chosen.
 4. **Discounts do not pay.** PCT_20 loses money in every segment, and its segment pattern replicates
    (early/late correlation 0.84). PCT_10's segment effects do not replicate (correlation −0.06),
    so a model that learns them is fitting noise. That is why the recommended model is FREE_SHIP-only.
@@ -130,16 +184,13 @@ model.
 
 ## Limitations
 
-- **Segment choice.** The `is_member × zone_group` split was chosen after looking at all exploration
-  data. Mitigations: the effect was found in CP01–05 and replicated in CP06–07; the result is
-  insensitive to the exact split; and the backtest re-estimates the effects in each fold from
-  training campaigns only.
-- **Margin over random FREE_SHIP.** The advantage is +$2.00 per customer and its 95% CI includes zero.
-  The main gains are over discounting policies and the earlier models.
+- **Segment choice.** The split was first noticed on all exploration data. A clean selection that
+  never touches CP07 picks the same design (#1 of 110), but on CP07 it ties random FREE_SHIP.
+  Targeting is the best estimate, not a proven gain.
+- **No mechanism found.** Members pay the same shipping fee as non-members on orders under $75, and
+  shipping cost and basket size are similar across zones. The member × zone pattern is empirical only.
 - **Return timing.** NCM counts only refunds inside the 14-day window (team definition). FREE_SHIP's
   average effect falls from +$3.56 to +$2.87 when all refunds are counted.
-- **Why Zones 1–2?** The reason Zones 1–2 respond more is not yet explained. Check shipping revenue
-  and basket size by zone before presenting a causal story.
 - **Projections.** July dollar figures are projections. The holdout is what measures the realized
   uplift.
 
@@ -147,7 +198,7 @@ model.
 
 ```bash
 pip install -r requirements.txt
-python run_all.py        # backtest -> diagnostics -> July policy -> tests  (~1 minute)
+python run_all.py        # backtest -> diagnostics -> July policy -> July checks -> clean selection -> tests  (~3 minutes)
 ```
 
 To add a model, implement `fit` / `predict_effects` (`uplift/models/base.py`) and register it in
@@ -155,7 +206,8 @@ To add a model, implement `fit` / `predict_effects` (`uplift/models/base.py`) an
 
 ```text
 uplift/      config, data loading, models/, allocation (cost, holdout, MILP), evaluation (DR), baselines
-scripts/     01_backtest.py, 02_segment_diagnostics.py, 03_july_policy.py
+scripts/     01_backtest.py, 02_segment_diagnostics.py, 03_july_policy.py,
+             04_july_generalizability.py, 05_clean_selection.py
 tests/       interface, leakage guards, planted-effect recovery, constraint and submission checks
 data/        team pipeline master tables and the two earlier July submissions (for comparison)
 outputs/     every table quoted above

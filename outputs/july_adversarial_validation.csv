@@ -1,0 +1,4 @@
+feature_set,auc
+all 43 features,0.8890188166022108
+excluding email/offer history and 90-day purchase features,0.728387004669836
+"segment variables only (is_member, zone)",0.5023903141773189
