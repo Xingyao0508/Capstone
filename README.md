@@ -173,7 +173,7 @@ uplift/      config (dates, FREE_SHIP rule, constraints), data, models/ (common 
              evaluation (DR, Hajek, expected policy, Monte Carlo), selection (decision rule), baselines
 scripts/     00-09 (see run order above)
 tests/       test_core.py (original), test_feedback.py (timing, FREE_SHIP rule, interface, benchmark, holdout, MILP, selection, submissions)
-data/        team pipeline master tables (Xingyao0508/Capstone) and the earlier July submissions
+data/        master tables from the team's original Steps 01-10 pipeline (the earlier contents of this repo, commit ea950d0) and the earlier July submissions
 outputs/     every table quoted above; outputs/final/ candidate submissions; outputs/figures/
 policy_submission.csv   the official submission (selected policy)
 ```

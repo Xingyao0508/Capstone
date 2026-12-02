@@ -1,7 +1,7 @@
 """Faithful re-implementations of the team's two earlier causal models, so they
 can be scored inside the same rolling backtest.
 
-TeamTLearnerXGB  - Xingyao0508/Capstone notebook 06: one XGBRegressor per action,
+TeamTLearnerXGB  - team pipeline notebook 06 (Capstone commit ea950d0): one XGBRegressor per action,
                    100 trees, depth 1, lr 0.03, min_child_weight 10, subsample/colsample
                    0.8, reg_lambda 5.
 TeamTwoPartXGB   - ciciiiyaoyf/PromoPilot models.py (HURDLE_XGB_HALF): shared

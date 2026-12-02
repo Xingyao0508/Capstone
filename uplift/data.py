@@ -1,6 +1,7 @@
 """Load the modeling tables and define the predictor sets.
 
-Inputs are produced by the team pipeline (Xingyao0508/Capstone, Steps 01-03 and 07):
+Inputs are produced by the team's original Steps 01-10 pipeline (earlier contents of
+Xingyao0508/Capstone, commit ea950d0; Steps 01-03 and 07):
   data/historical_feature_outcome.parquet  one row per historical assignment:
       43 pre-send features (events strictly before send_ts) + 14-day outcomes
   data/july_features.parquet               the same 43 features for the 2,776 July
