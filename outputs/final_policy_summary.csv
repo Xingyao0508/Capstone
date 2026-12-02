@@ -1,0 +1,21 @@
+metric,value,note
+selected_policy,Random_60pct_FREE_SHIP,
+selection_outcome,B: simpler policy,
+scoring_cutoff (features <= this),2025-06-20 10:00:00,June 20 = scoring cutoff
+campaign_send_ts,2025-06-27 10:00:00,June 27 = send date; a July outcome window would start here
+MILP status,optimal,scipy HiGHS; allocate() raises unless optimal
+customers,2776,
+n_NO_OFFER,1111,
+n_PCT_10,0,
+n_PCT_20,0,
+n_FREE_SHIP,1665,
+expected_incremental_ncm_model,5926.73,selected model's own estimate
+expected_incremental_ncm_average_of_referees,4668.36,R1-R4 average
+expected_promo_cost,166.42,"budget 62,000; utilization 0.27%"
+offer_share,0.5998,cap 60%; utilization 100.0%
+pct20_share_of_offers,0.0,cap 15%
+measurement_holdout,139,"5.01% (min 5%); random, stratified, reserved before MILP"
+all_constraints_pass,True,"{'one_valid_action_each': True, 'spend_within_budget': True, 'offer_share_<=_60pct': True, 'pct20_<=_15pct_of_offers': True, 'holdout_all_no_offer': True, 'holdout_>=_5pct': True}"
+official_submission_changed_vs_previous,True,970 customers changed action
+candidate_simple,Random_60pct_FREE_SHIP,outputs/final/policy_submission_candidate_simple.csv
+candidate_personalized,Segment_FS_only (recommended),outputs/final/policy_submission_candidate_personalized.csv

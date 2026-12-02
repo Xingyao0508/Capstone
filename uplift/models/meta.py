@@ -42,6 +42,14 @@ class _Featurized(UpliftModel):
     def _tx(self, X):
         return np.asarray(self.pre_.transform(X[self.num + self.cat]), float)
 
+    def _fit_baseline(self, Z, t, y):
+        """Adapter for effect-only learners: NO_OFFER outcome model on control rows."""
+        self.mu0_ = lgb.LGBMRegressor(**LGB_PARAMS).fit(Z[t == 0], y[t == 0])
+
+    def predict_action_values(self, X):
+        mu0 = self.mu0_.predict(self._tx(X))
+        return self._check_values(mu0[:, None] + self.predict_effects(X), len(X))
+
 
 class SLearner(_Featurized):
     name = "S_learner"
@@ -51,10 +59,13 @@ class SLearner(_Featurized):
         self.m_ = lgb.LGBMRegressor(**LGB_PARAMS).fit(np.column_stack([Z, np.eye(4)[t][:, 1:]]), y)
         return self
 
-    def predict_effects(self, X):
+    def predict_action_values(self, X):
         Z = self._tx(X)
-        mu = np.column_stack([self.m_.predict(np.column_stack([Z, np.tile(np.eye(4)[a][1:], (len(Z), 1))]))
-                              for a in range(4)])
+        return self._check_values(np.column_stack([self.m_.predict(np.column_stack([Z, np.tile(np.eye(4)[a][1:], (len(Z), 1))]))
+                                                   for a in range(4)]), len(X))
+
+    def predict_effects(self, X):
+        mu = self.predict_action_values(X)
         return self._check(mu - mu[:, [0]], len(X))
 
 
@@ -66,15 +77,19 @@ class TLearner(_Featurized):
         self.m_ = [lgb.LGBMRegressor(**LGB_PARAMS).fit(Z[t == a], y[t == a]) for a in range(4)]
         return self
 
-    def predict_effects(self, X):
+    def predict_action_values(self, X):
         Z = self._tx(X)
-        mu = np.column_stack([m.predict(Z) for m in self.m_])
+        return self._check_values(np.column_stack([m.predict(Z) for m in self.m_]), len(X))
+
+    def predict_effects(self, X):
+        mu = self.predict_action_values(X)
         return self._check(mu - mu[:, [0]], len(X))
 
 
 class XLearner(_Featurized):
     """X-learner for a randomized multi-arm design (propensities are constant)."""
     name = "X_learner"
+    output_type = "effects + baseline adapter (own NO_OFFER outcome model)"
 
     def fit(self, X, t, y):
         Z = self._fit_pre(X)
@@ -87,6 +102,7 @@ class XLearner(_Featurized):
             g0 = lgb.LGBMRegressor(**LGB_PARAMS).fit(Z[t == 0], d0)
             w = (t == a).sum() / ((t == a).sum() + (t == 0).sum())
             self.tau_[a] = (g0, g1, w)
+        self.mu0_ = mu[0]
         return self
 
     def predict_effects(self, X):
@@ -99,6 +115,7 @@ class XLearner(_Featurized):
 
 class DRLearnerModel(_Featurized):
     name = "DR_learner"
+    output_type = "effects + baseline adapter (NO_OFFER LightGBM)"
 
     def fit(self, X, t, y):
         from econml.dr import DRLearner
@@ -109,6 +126,7 @@ class DRLearnerModel(_Featurized):
                                                               "min_child_samples": 150}),
                             cv=3, random_state=42, min_propensity=0.05)
         self.m_.fit(y, t, X=Z)
+        self._fit_baseline(Z, t, y)
         return self
 
     def predict_effects(self, X):
@@ -119,6 +137,7 @@ class DRLearnerModel(_Featurized):
 
 class CausalForestModel(_Featurized):
     name = "Causal_forest"
+    output_type = "effects + baseline adapter (NO_OFFER LightGBM)"
 
     def fit(self, X, t, y):
         from econml.dml import CausalForestDML
@@ -127,6 +146,7 @@ class CausalForestModel(_Featurized):
                                   model_t=DummyClassifier(strategy="prior"), discrete_treatment=True,
                                   n_estimators=400, min_samples_leaf=40, max_depth=6, cv=3, random_state=42)
         self.m_.fit(y, t, X=Z)
+        self._fit_baseline(Z, t, y)
         return self
 
     def predict_effects(self, X):

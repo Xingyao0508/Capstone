@@ -1,0 +1,5 @@
+field_group,max_abs_smd,largest_smd_fields,max_abs_category_share_difference,shift_level
+"observed categorical profile (member, tier, zone, region, channel, category)",,,0.01586612881427052,low
+"observed numeric (tenure, web activity)",0.31655606810369535,"days_since_last_session, customer_tenure_days, avg_pages_per_session_30d",,high
+history fields unavailable / unobservable by design,2.1448215385374785,"days_since_last_order, prior_emails_delivered, prior_email_opens",0.13976351800185993,high
+OVERALL,,,,"MODERATE overall: low on categorical profile, high on tenure/web (tenure partly mechanical: the June 20 cutoff is later than every historical send), high on history fields by design (not inactivity)"

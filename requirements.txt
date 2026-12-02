@@ -6,4 +6,5 @@ scikit-learn==1.9.0
 lightgbm==4.7.0
 xgboost==3.4.1
 econml==0.17.1
+matplotlib
 pytest

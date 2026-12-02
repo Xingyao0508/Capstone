@@ -1,0 +1,2 @@
+blending_weight_selected,reason,policy_value_difference,best_alternative,selection_campaigns
+0.5,"best alternative (0.75) gains -0.36/customer (95% CI -3.12 to +2.42) and does not beat 0.5 in every validation campaign; improvement is small/unstable/inconclusive, so the simpler default 0.5 is retained",-0.35572196840585524,0.75,CP04-CP06 (CP07 untouched)

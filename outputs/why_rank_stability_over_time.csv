@@ -1,0 +1,8 @@
+model,spearman_train_CP01_05_vs_CP01_06
+S_learner,
+T_learner,0.6651709037260484
+X_learner,0.7218587452526635
+DR_learner,0.63432720780406
+Causal_forest,0.5624075446106495
+Team_T_learner_XGB,0.5612294583900117
+Team_two_part_XGB,-0.5169096484688602

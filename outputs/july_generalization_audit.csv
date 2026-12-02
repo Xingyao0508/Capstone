@@ -1,0 +1,77 @@
+field,kind,status,hist_mean,july_mean,hist_median,july_median,standardized_mean_difference,level,hist_share,july_share,abs_share_difference
+customer_tenure_days,numeric,observed,633.6766640095656,729.7718539865514,628.4166666666666,728.4166666666666,0.3051776907913997,,,,
+is_member,numeric,observed,0.28417696293343964,0.2719740634005764,0.0,0.0,-0.027234715041152595,,,,
+marketing_consent,numeric,observed,1.0,1.0,1.0,1.0,,,,,
+prior_order_count,numeric,observed only for the organic pre-period (to 2025-01-09),0.3584429387538196,0.22082132564841497,0.0,0.0,-0.23425840032299958,,,,
+orders_30d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.04915637039989371,0.0,0.0,0.0,-0.3144588931153763,,,,
+orders_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.15464328417696294,0.0,0.0,0.0,-0.5422983820325379,,,,
+days_since_last_order,numeric,observed only for the organic pre-period (to 2025-01-09),106.43910175048919,250.30280092592594,89.89652777777778,250.86527777777778,2.1448215385374785,,,,
+gross_revenue_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,57.91572073867411,0.0,0.0,0.0,-0.42611362709026396,,,,
+net_revenue_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,55.6070453035738,0.0,0.0,0.0,-0.42381227054938003,,,,
+avg_order_value_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,363.4843456907478,,280.79499999999996,,,,,,
+discount_amount_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,2.397823834196891,0.0,0.0,0.0,-0.2448981915358853,,,,
+cogs_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,31.74417430583233,0.0,0.0,0.0,-0.4263395796556158,,,,
+shipping_revenue_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.08912979938886677,0.0,0.0,0.0,-0.16781833907601024,,,,
+shipping_cost_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,1.386439484522386,0.0,0.0,0.0,-0.5252928010781489,,,,
+historical_ncm_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,18.948530623090207,0.0,0.0,0.0,-0.3413451137404722,,,,
+prior_offer_redemption_rate,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.11900349180768197,,0.0,,,,,,
+returns_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.01514547628537266,0.0,0.0,0.0,-0.1753644560297548,,,,
+refund_amount_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,4.133448917231301,0.0,0.0,0.0,-0.12142499419488738,,,,
+historical_return_rate,numeric,observed only for the organic pre-period (to 2025-01-09),0.09190068221481833,0.08725490196078431,0.0,0.0,-0.017259401398610895,,,,
+sessions_7d,numeric,observed,0.022851069483193834,0.02053314121037464,0.0,0.0,-0.01572839943895164,,,,
+sessions_30d,numeric,observed,0.09764846552411319,0.09870317002881844,0.0,0.0,0.0032358248163991362,,,,
+pages_viewed_30d,numeric,observed,0.4090607147601966,0.3969740634005764,0.0,0.0,-0.008011577483603179,,,,
+avg_pages_per_session_30d,numeric,observed,4.190684133915575,4.002721088435375,4.0,4.0,-0.08797897289895713,,,,
+cart_add_sessions_30d,numeric,observed,0.0344094592799256,0.035662824207492796,0.0,0.0,0.006544169744186448,,,,
+cart_add_rate_30d,numeric,observed,0.3510431829209122,0.3659863945578231,0.0,0.0,0.0316469152972577,,,,
+days_since_last_session,numeric,observed,107.64979800886843,135.44358241925656,96.57986111111111,115.97777777777777,0.31655606810369535,,,,
+prior_emails_delivered,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.9901687259200213,0.0,1.0,0.0,-1.349509942345015,,,,
+prior_email_opens,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.5292945396572339,0.0,0.0,0.0,-0.991058699434473,,,,
+prior_email_clicks,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.18984987378769763,0.0,0.0,0.0,-0.5963101472436043,,,,
+historical_open_rate,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.5333222197525377,,0.5,,,,,,
+historical_click_rate,numeric,structurally unavailable: July customers were excluded from historical campaigns,0.19420241535155958,,0.0,,,,,,
+days_since_last_email_open,numeric,structurally unavailable: July customers were excluded from historical campaigns,46.9094982078853,,40.458333333333336,,,,,,
+days_since_last_email_click,numeric,structurally unavailable: July customers were excluded from historical campaigns,50.28368441971383,,40.375,,,,,,
+units_purchased_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.41238209113856783,0.0,0.0,0.0,-0.4837585090076032,,,,
+distinct_products_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.3612328949116514,0.0,0.0,0.0,-0.49161418228865283,,,,
+distinct_categories_90d,numeric,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.2960010628404411,0.0,0.0,0.0,-0.5084913731581834,,,,
+region,categorical,observed,,,,,,Midwest,0.20765245117576725,0.20857348703170028,0.0009210358559330334
+region,categorical,observed,,,,,,Northeast,0.2200079713033081,0.20857348703170028,0.011434484271607814
+region,categorical,observed,,,,,,South,0.24153049023515344,0.24387608069164265,0.002345590456489216
+region,categorical,observed,,,,,,West,0.33080908728577124,0.33897694524495675,0.00816785795918551
+acquisition_channel,categorical,observed,,,,,,Affiliate,0.13471502590673576,0.13256484149855907,0.0021501844081766863
+acquisition_channel,categorical,observed,,,,,,Missing,0.007971303308090873,0.005403458213256484,0.0025678450948343886
+acquisition_channel,categorical,observed,,,,,,Organic,0.3363889996014348,0.34221902017291067,0.005830020571475858
+acquisition_channel,categorical,observed,,,,,,Paid Search,0.2039325096319915,0.20785302593659943,0.003920516304607935
+acquisition_channel,categorical,observed,,,,,,Referral,0.10960542048624951,0.1138328530259366,0.00422743253968709
+acquisition_channel,categorical,observed,,,,,,Social,0.20738674106549754,0.19812680115273776,0.00925993991275978
+customer_tier,categorical,observed,,,,,,Gold,0.11664673840839644,0.11923631123919308,0.002589572830796638
+customer_tier,categorical,observed,,,,,,Silver,0.333599043443603,0.3234870317002882,0.01011201174331483
+customer_tier,categorical,observed,,,,,,Standard,0.5497542181480005,0.5572766570605188,0.007522438912518248
+preferred_category,categorical,observed,,,,,,Accessories,0.17962003454231434,0.17795389048991356,0.0016661440524007864
+preferred_category,categorical,observed,,,,,,Apparel,0.2630530091669988,0.2564841498559078,0.006568859311091024
+preferred_category,categorical,observed,,,,,,Camping,0.17550152783313405,0.17579250720461095,0.00029097937147690156
+preferred_category,categorical,observed,,,,,,Climbing,0.07931446791550419,0.08177233429394813,0.002457866378443946
+preferred_category,categorical,observed,,,,,,Footwear,0.1789557592666401,0.18227665706051874,0.0033208977938786466
+preferred_category,categorical,observed,,,,,,Hydration,0.11026969576192375,0.11671469740634005,0.006445001644416304
+preferred_category,categorical,observed,,,,,,Missing,0.013285505513484789,0.009005763688760807,0.004279741824723982
+shipping_zone,categorical,observed,,,,,,Zone_1,0.31194366945662283,0.32780979827089335,0.01586612881427052
+shipping_zone,categorical,observed,,,,,,Zone_2,0.3512687657765378,0.33753602305475505,0.013732742721782765
+shipping_zone,categorical,observed,,,,,,Zone_3,0.24046764979407467,0.24387608069164265,0.0034084308975679822
+shipping_zone,categorical,observed,,,,,,Zone_4,0.09631991497276471,0.09077809798270893,0.0055418169900557784
+top_category_viewed_30d,categorical,observed,,,,,,Accessories,0.015278331340507507,0.01585014409221902,0.0005718127517115139
+top_category_viewed_30d,categorical,observed,,,,,,Apparel,0.02510960542048625,0.024135446685878963,0.0009741587346072875
+top_category_viewed_30d,categorical,observed,,,,,,Camping,0.01567689650591205,0.018371757925072046,0.0026948614191599947
+top_category_viewed_30d,categorical,observed,,,,,,Climbing,0.00757273814268633,0.006123919308357349,0.001448818834328981
+top_category_viewed_30d,categorical,observed,,,,,,Footwear,0.01620831672645144,0.01585014409221902,0.0003581726342324204
+top_category_viewed_30d,categorical,observed,,,,,,Hydration,0.011425534741596917,0.00792507204610951,0.0035004626954874066
+top_category_viewed_30d,categorical,observed,,,,,,Missing,0.9087285771223595,0.9117435158501441,0.0030149387277845774
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Accessories,0.03494087950046499,0.0,0.03494087950046499
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Apparel,0.03945795137504982,0.0,0.03945795137504982
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Camping,0.024179620034542316,0.0,0.024179620034542316
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Climbing,0.014481201009698418,0.0,0.014481201009698418
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Footwear,0.017138302112395375,0.0,0.017138302112395375
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Hydration,0.009565563969709047,0.0,0.009565563969709047
+top_purchase_category_90d,categorical,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,,,,,,Missing,0.8602364819981401,1.0,0.13976351800185993
+is_member,categorical,observed,,,,,,0,0.7158230370665604,0.7280259365994236,0.012202899532863243
+is_member,categorical,observed,,,,,,1,0.28417696293343964,0.2719740634005764,0.012202899532863243

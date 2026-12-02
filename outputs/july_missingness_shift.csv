@@ -1,0 +1,44 @@
+field,status,historical_missing_rate,july_missing_rate,july_true_observed_zero_rate,july_structural_zero_or_missing_rate,difference
+customer_tenure_days,observed,0.0,0.0,0.0,,0.0
+is_member,observed,0.0,0.0,0.7280259365994236,,0.0
+marketing_consent,observed,0.0,0.0,0.0,,0.0
+prior_order_count,observed only for the organic pre-period (to 2025-01-09),0.0,0.0,,0.8162824207492796,0.0
+orders_30d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+orders_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+days_since_last_order,observed only for the organic pre-period (to 2025-01-09),0.7208715291616846,0.8162824207492796,,0.8162824207492796,0.09541089158759497
+gross_revenue_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+net_revenue_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+avg_order_value_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.8602364819981401,1.0,,1.0,0.13976351800185993
+discount_amount_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+cogs_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+shipping_revenue_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+shipping_cost_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+historical_ncm_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+prior_offer_redemption_rate,structurally unavailable: July customers were excluded from historical campaigns,0.5053806297329614,1.0,,1.0,0.4946193702670386
+returns_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+refund_amount_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+historical_return_rate,observed only for the organic pre-period (to 2025-01-09),0.7208715291616846,0.8162824207492796,,0.9809077809798271,0.09541089158759497
+sessions_7d,observed,0.0,0.0,0.9798270893371758,,0.0
+sessions_30d,observed,0.0,0.0,0.9117435158501441,,0.0
+pages_viewed_30d,observed,0.0,0.0,0.9117435158501441,,0.0
+avg_pages_per_session_30d,observed,0.9087285771223595,0.9117435158501441,0.0,,0.0030149387277845774
+cart_add_sessions_30d,observed,0.0,0.0,0.9661383285302594,,0.0
+cart_add_rate_30d,observed,0.9087285771223595,0.9117435158501441,0.05439481268011527,,0.0030149387277845774
+days_since_last_session,observed,0.48066958947787963,0.4088616714697406,0.0,,-0.07180791800813902
+prior_emails_delivered,structurally unavailable: July customers were excluded from historical campaigns,0.0,0.0,,1.0,0.0
+prior_email_opens,structurally unavailable: July customers were excluded from historical campaigns,0.0,0.0,,1.0,0.0
+prior_email_clicks,structurally unavailable: July customers were excluded from historical campaigns,0.0,0.0,,1.0,0.0
+historical_open_rate,structurally unavailable: July customers were excluded from historical campaigns,0.40228510694831937,1.0,,1.0,0.5977148930516807
+historical_click_rate,structurally unavailable: July customers were excluded from historical campaigns,0.40228510694831937,1.0,,1.0,0.5977148930516807
+days_since_last_email_open,structurally unavailable: July customers were excluded from historical campaigns,0.6046233559186927,1.0,,1.0,0.39537664408130735
+days_since_last_email_click,structurally unavailable: July customers were excluded from historical campaigns,0.8328683406403614,1.0,,1.0,0.16713165935963858
+units_purchased_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+distinct_products_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+distinct_categories_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.0,0.0,,1.0,0.0
+region,observed,0.0,0.0,,,0.0
+acquisition_channel,observed,0.007971303308090873,0.005403458213256484,,,-0.0025678450948343886
+customer_tier,observed,0.0,0.0,,,0.0
+preferred_category,observed,0.013285505513484789,0.009005763688760807,,,-0.004279741824723982
+shipping_zone,observed,0.0,0.0,,,0.0
+top_category_viewed_30d,observed,0.9087285771223595,0.9117435158501441,,,0.0030149387277845774
+top_purchase_category_90d,not observable by design: recent orders of non-campaign customers are not recorded after 2025-01-09,0.8602364819981401,1.0,,,0.13976351800185993

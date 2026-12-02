@@ -1,0 +1,11 @@
+,value
+total_exploration_rows,7527.0
+rows_NO_OFFER,1826.0
+rows_PCT_10,1902.0
+rows_PCT_20,1893.0
+rows_FREE_SHIP,1906.0
+median_rows_per_campaign_x_action,266.0
+ncm_sd,61.271959910591534
+mde_one_campaign_action_vs_control,14.876267641411715
+mde_pooled_action_vs_control,5.593116162142137
+mde_half_sample_subgroup_contrast,7.909860732429565

@@ -8,7 +8,8 @@ where n is the smaller of the two arm sizes in the cell and k is a pseudo-count.
 Randomization makes each raw difference an unbiased estimate of that cell's
 effect; shrinkage trades a little bias for much less variance in small cells.
 
-Actions outside `allowed_actions` get effect -inf -> never chosen.
+Actions outside `allowed_actions` get effect -inf -> never chosen by the allocator.
+Potential outcomes (adapter): predicted NCM = cell NO_OFFER mean + effect.
 """
 import numpy as np
 import pandas as pd
@@ -18,6 +19,9 @@ from .base import UpliftModel
 
 
 class SegmentUplift(UpliftModel):
+    complexity = "segment"
+    output_type = "effects + baseline adapter (cell NO_OFFER mean)"
+
     def __init__(self, segments=SEGMENT_COLUMNS, k=SHRINKAGE_PSEUDO_COUNT,
                  allowed_actions=(1, 2, 3), name=None):
         self.segments, self.k, self.allowed = list(segments), k, set(allowed_actions)
@@ -30,6 +34,8 @@ class SegmentUplift(UpliftModel):
         t, y = np.asarray(t), np.asarray(y, float)
         key = self._key(X)
         self.ate_ = np.array([y[t == a].mean() - y[t == 0].mean() for a in range(4)])
+        self.base_all_ = y[t == 0].mean()
+        self.base_ = {c: y[(key == c) & (t == 0)].mean() for c in np.unique(key) if ((key == c) & (t == 0)).any()}
         rows = []
         for c in np.unique(key):
             m = key == c
@@ -46,22 +52,30 @@ class SegmentUplift(UpliftModel):
         self.lookup_ = {(r.cell, r.action): r.effect for r in self.table_.itertuples()}
         return self
 
-    def predict_effects(self, X):
+    def estimate_effects(self, X):
         key = self._key(X)
         out = np.zeros((len(X), 4))
         for a in (1, 2, 3):
+            out[:, a] = [self.lookup_.get((c, a), self.ate_[a]) for c in key]
+        return self._check(out, len(X))
+
+    def predict_effects(self, X):
+        out = self.estimate_effects(X)
+        for a in (1, 2, 3):
             if a not in self.allowed:
                 out[:, a] = -np.inf
-                continue
-            out[:, a] = [self.lookup_.get((c, a), self.ate_[a]) for c in key]
-        safe = np.where(np.isfinite(out), out, 0.0)
-        self._check(safe, len(X))
         return out
+
+    def predict_action_values(self, X):
+        mu0 = np.array([self.base_.get(c, self.base_all_) for c in self._key(X)])
+        return self._check_values(mu0[:, None] + self.estimate_effects(X), len(X))
 
 
 class ConstantATE(UpliftModel):
     """Everyone gets the same pooled average effect (no personalization)."""
     name = "Constant_ATE"
+    complexity = "constant"
+    output_type = "effects + baseline adapter (pooled NO_OFFER mean)"
 
     def __init__(self, allowed_actions=(1, 2, 3), name=None):
         self.allowed = set(allowed_actions)
@@ -70,11 +84,18 @@ class ConstantATE(UpliftModel):
     def fit(self, X, t, y):
         t, y = np.asarray(t), np.asarray(y, float)
         self.ate_ = np.array([y[t == a].mean() - y[t == 0].mean() for a in range(4)])
+        self.base_all_ = y[t == 0].mean()
         return self
 
+    def estimate_effects(self, X):
+        return self._check(np.tile(self.ate_, (len(X), 1)), len(X))
+
     def predict_effects(self, X):
-        out = np.tile(self.ate_, (len(X), 1))
+        out = self.estimate_effects(X)
         for a in (1, 2, 3):
             if a not in self.allowed:
                 out[:, a] = -np.inf
         return out
+
+    def predict_action_values(self, X):
+        return self._check_values(self.base_all_ + self.estimate_effects(X), len(X))

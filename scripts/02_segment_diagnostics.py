@@ -60,7 +60,7 @@ def main():
             rows.append(dict(variant=name, campaign_id=c,
                              value=dr_scores(one_hot(acts), te.ncm_14d.to_numpy(), te.t.to_numpy(), mu).mean()))
     sens = pd.DataFrame(rows).pivot(index="variant", columns="campaign_id", values="value")
-    sens["pooled_mean"] = sens.mean(1)
+    sens["pooled_mean"] = sens.mean(axis=1)
     sens.to_csv(OUTPUT_DIR / "segment_sensitivity.csv")
     print(sens.round(2).to_string())
 

@@ -1,0 +1,14 @@
+check,pass,detail
+scoring cutoff precedes send date,True,2025-06-20 10:00:00 < 2025-06-27 10:00:00
+July table policy_as_of_ts == scoring cutoff (June 20),True,[Timestamp('2025-06-20 10:00:00')]
+days_since_last_order >= 0 (no event after cutoff),True,min=161.51
+days_since_last_session >= 0 (no event after cutoff),True,min=0.46
+days_since_last_email_open >= 0 (no event after cutoff),True,min=nan
+days_since_last_email_click >= 0 (no event after cutoff),True,min=nan
+raw campaigns.csv: CP08 send_ts == June 27,True,2025-06-27 10:00:00
+raw scoring population: policy_as_of_ts == June 20,True,['2025-06-20 10:00:00']
+raw web sessions of July customers between June 20 and June 27 (must be excluded),True,0
+raw orders / emails / returns between June 20 and June 27,True,0 / 0 / 14
+days_since_last_session recomputed from raw web events at June 20 matches July table,True,1641 customers with events
+days_since_last_order recomputed from raw orders events at June 20 matches July table,True,510 customers with events
+July customers' recorded orders are all organic pre-period (none campaign-attributed),True,latest 2025-01-09 21:42:00

@@ -1,0 +1,2 @@
+selected_policy,best_policy_point_estimate,outcome,best_personalized_policy,best_personalized_vs_random_FS,best_personalized_vs_random_FS_ci,statement
+Random_60pct_FREE_SHIP,Segment_FS_only (recommended),B: simpler policy,Segment_FS_only (recommended),0.7657198562035645,-2.25 to +3.38,Current randomized evidence does not demonstrate a reliable incremental benefit from complex customer-level personalization beyond a simpler FREE_SHIP-focused policy.
